@@ -1,0 +1,137 @@
+---
+title: Changelog
+description: A record of updates, new features, and improvements to Treatwell Documentation.
+---
+
+## Changelog Overview
+
+Treatwell Documentation tracks all changes to the platform, including new features, improvements, bug fixes, and breaking changes. You review this changelog to understand updates and plan your documentation workflows. Use the `<Update>` components below to see version history grouped by release.
+
+<Callout kind="info">
+  Subscribe to the RSS feed at `/rss.xml` to receive notifications for new releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Contribute" icon="github" href="https://github.com/treatwell/docs" target="_blank">
+    Found a bug? Submit a pull request with your fixes.
+  </Card>
+  <Card title="Roadmap" icon="map" href="/docs/roadmap">
+    Preview upcoming features and vote on priorities.
+  </Card>
+  <Card title="Release Notes" icon="file-text" href="/docs/releases">
+    Detailed notes for enterprise users.
+  </Card>
+</Columns>
+
+## Version History
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Tabs>` and `<CodeGroup>` components for multi-language examples
+- Introduced `<Columns>` layout for responsive card grids
+- New `<ParamField>` and `<ResponseField>` for API reference pages
+
+## Improvements
+
+- Enhanced Mermaid diagram rendering with better error handling
+- Optimized image loading with `priority={true}` for hero images
+- Improved accessibility with ARIA labels on all interactive components
+
+## Bug Fixes
+
+- Fixed parsing errors from unescaped `{` and `}` in prose
+- Resolved heading hierarchy issues in nested components
+- Corrected self-closing tags for container components like `<Steps>`
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched `<Steps>` component for tutorial workflows
+- Added `<Request>` and `<Response>` for API documentation
+- Support for Lucide icons in all components (e.g., `icon="zap"`)
+
+## Bug Fixes
+
+- Patched JSX attribute parsing for double-quoted strings only
+- Fixed nested code blocks requiring 4 backticks
+- Eliminated H1 heading warnings in page bodies
+
+## Improvements
+
+- Faster build times with pre-parsed Mermaid code blocks
+- Better mobile responsiveness for `<Expandable>` sections
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core MDX components: `<Callout>`, `<Card>`, `<Update>`
+- YAML frontmatter validation with no blank lines allowed
+- Special character escaping rules for `{variable}` and `<100ms`
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` component (use code blocks only)
+- Enforced PascalCase for all component names
+
+</Update>
+
+## Upcoming Changes
+
+<Expandable title="v1.3.0 Roadmap (Q4 2024)" default-open="false">
+
+You can expect these enhancements soon:
+
+- Native video embeds with `<Video>` component
+- Advanced search with syntax highlighting
+- AI-assisted documentation generation
+
+<Callout kind="tip">
+  Join the Discord community to provide feedback on these features.
+</Callout>
+
+</Expandable>
+
+## Stay Updated
+
+Follow these steps to keep your documentation current.
+
+<Steps>
+  <Step title="Check Weekly" icon="calendar">
+    Review this changelog every week for minor updates.
+  </Step>
+  <Step title="Test Updates" icon="test-tube">
+    Use the staging site at `https://staging.treatwell-docs.com` before production.
+  </Step>
+  <Step title="Migrate Code" icon="code">
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Update component imports
+      import { Callout, Steps } from '@treatwell/mdx';
+      ```
+      ```python
+      # Update configuration
+      MDX_COMPONENTS = {
+          'Callout': 'treatwell.Callout',
+          'Steps': 'treatwell.Steps'
+      }
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="RSS" icon="rss">
+    Add `/rss.xml` to your feed reader for automated updates.
+  </Tab>
+  <Tab title="Email" icon="mail">
+    Sign up at `https://treatwell.com/subscribe` for monthly digests.
+  </Tab>
+</Tabs>

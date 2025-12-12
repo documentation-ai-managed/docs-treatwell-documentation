@@ -1,0 +1,99 @@
+---
+title: Welcome to Treatwell Documentation
+description: An overview of Treatwell's documentation platform, designed to help you organize and manage all your project documentation efficiently.
+---
+
+## Overview
+
+Treatwell Documentation provides a centralized platform where you create, organize, and publish project documentation. You build structured knowledge bases with support for Markdown, MDX components, and interactive elements like code examples and diagrams. Access version control, search, and collaboration features to streamline your workflow.
+
+## Key Features
+
+Discover the core capabilities that make Treatwell Documentation powerful.
+
+<Columns cols={3}>
+  <Card title="Rich Editing" icon="edit-3" href="/docs/editor">
+    Write in Markdown or MDX with live previews. Embed interactive components like tabs and steps.
+  </Card>
+  <Card title="Collaboration" icon="users" href="/docs/collaboration">
+    Invite team members, review changes, and merge updates seamlessly.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search across all docs with auto-generated sidebars.
+  </Card>
+</Columns>
+
+## Benefits and Use Cases
+
+Tailor Treatwell Documentation to your needs across teams.
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Document APIs with `<ParamField>` components and request/response examples. Maintain living docs synced with code repos.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const docsClient = new TreatwellDocsClient({ apiKey: 'YOUR_API_KEY' });
+      const page = await docsClient.pages.create({ title: 'API Guide', content: markdown });
+      ```
+      ```python
+      from treatwelldocs import DocsClient
+      client = DocsClient(api_key='YOUR_API_KEY')
+      page = client.pages.create(title='API Guide', content=markdown)
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Product Teams" icon="package">
+    Create user guides and onboarding flows. Use `<Steps>` for tutorials and `<Callout>` for key tips.
+  </Tab>
+  <Tab title="Support" icon="help-circle">
+    Build self-service knowledge bases. Embed videos and expandable FAQs to reduce ticket volume.
+  </Tab>
+</Tabs>
+
+## Get Started in Minutes
+
+Follow these steps to launch your first documentation site.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at https://app.treatwell-docs.com with your email. Verify instantly.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Project" and name it, like "MyApp Docs". Choose a template.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Create `introduction.mdx` and use the visual editor or Markdown.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit publish to get a shareable URL. Customize your domain later.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable version history right away to track changes and rollback if needed.
+</Callout>
+
+## Advanced Workflow
+
+<Expandable title="Documentation Workflow" default-open="false">
+  Visualize how content flows from draft to live.
+
+  ```mermaid
+  graph TD
+      A[Draft Page] --> B[Review & Collaborate]
+      B --> C[Merge Changes]
+      C --> D[Publish Live]
+      D --> E[Searchable Site]
+  ```
+
+  Customize with webhooks for CI/CD integration.
+</Expandable>
+
+## Support Resources
+
+- [Documentation Hub](/docs) – Full guides and examples
+- [Community Forum](https://forum.treatwell-docs.com) – Ask questions
+- [Contact Support](mailto:support@treatwell-docs.com) – Priority help
+
+Start building today and transform how your team handles knowledge.

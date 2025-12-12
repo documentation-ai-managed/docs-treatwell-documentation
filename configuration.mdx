@@ -1,0 +1,142 @@
+---
+title: Configuring Treatwell Documentation
+description: Learn how to customize your documentation space, including branding, integrations, and advanced settings.
+---
+
+## Overview
+
+Customize your Treatwell Documentation space to match your brand and workflow. You configure themes, manage access, integrate tools, and set up backups through the settings panel. Start with branding to apply your primary color `{` `#3B82F6` `}` and logo.
+
+<Columns cols={3}>
+  <Card title="Themes & Branding" icon="palette" href="#themes">
+    Apply custom colors and logos.
+  </Card>
+  <Card title="User Access" icon="users" href="#access">
+    Control who views and edits docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect to GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+## Customizing Themes and Branding
+
+Update your site's appearance in the Settings > Branding section.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your workspace settings.
+  </Step>
+  <Step title="Upload Logo" icon="upload">
+    Add your logo (PNG, max `{<`500KB`}`).
+  </Step>
+  <Step title="Set Colors" icon="droplet">
+    Enter primary color: `{` `#3B82F6` `}`.
+  </Step>
+  <Step title="Preview & Save" icon="check-circle">
+    Preview changes and publish.
+  </Step>
+</Steps>
+
+Configure advanced theme options with a JSON config file.
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "fontFamily": "Inter, sans-serif",
+    "logoUrl": "https://your-domain.com/logo.png"
+  }
+}
+```
+
+```yaml
+theme:
+  primaryColor: "#3B82F6"
+  fontFamily: "Inter, sans-serif"
+  logoUrl: "https://your-domain.com/logo.png"
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Test colors in light and dark modes before saving.
+</Callout>
+
+## Managing User Access
+
+Define roles to secure your documentation.
+
+| Role       | View | Edit | Admin |
+|------------|------|------|-------|
+| Viewer     | ✅   | ❌   | ❌    |
+| Editor     | ✅   | ✅   | ❌    |
+| Admin      | ✅   | ✅   | ✅    |
+
+Invite users via email or integrate with SSO.
+
+<Tabs>
+  <Tab title="Email Invite" icon="mail">
+    Send invites from the Users tab.
+  </Tab>
+  <Tab title="SSO Setup" icon="shield">
+    Configure SAML or OAuth providers.
+  </Tab>
+</Tabs>
+
+## Integrating with External Tools
+
+Connect Treatwell Documentation to your stack.
+
+<Expandable title="GitHub Sync" default-open="true">
+  Enable two-way sync for version control.
+
+  ```bash
+  git remote add docs https://github.com/your-org/treatwell-docs.git
+  git push docs main
+  ```
+</Expandable>
+
+<Expandable title="Slack Notifications">
+  Post updates to channels on publish.
+
+  Use webhook: `https://hooks.slack.com/services/YOUR_WEBHOOK`.
+</Expandable>
+
+## Backup and Export Options
+
+Protect your content with regular exports.
+
+<Steps>
+  <Step title="Create Backup" icon="database">
+    Go to Settings > Backups > Generate.
+  </Step>
+  <Step title="Export to Markdown" icon="download">
+    Download as ZIP with all pages.
+  </Step>
+  <Step title="Schedule Auto-Backups" icon="clock">
+    Set daily/weekly via cron-like syntax.
+  </Step>
+</Steps>
+
+```javascript
+// Example cron for daily backups at 2 AM
+const cron = '0 2 * * *';
+```
+
+<Callout kind="warning">
+  Exports exclude draft pages. Publish first.
+</Callout>
+
+For advanced configs, edit `treatwell.config.js`:
+
+```javascript
+module.exports = {
+  backups: {
+    schedule: '0 2 * * *',
+    storage: 's3://your-bucket/backups'
+  }
+};
+```
+
+Your space now reflects Treatwell's blue branding `{` `#3B82F6` `}` and secures collaborations.

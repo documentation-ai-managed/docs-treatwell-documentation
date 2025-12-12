@@ -1,0 +1,126 @@
+---
+title: Getting Started with Treatwell
+description: A step-by-step guide to set up your account and create your first documentation space quickly.
+---
+
+## Quickstart Overview
+
+Set up your Treatwell account and launch your first documentation workspace in under 5 minutes. Treatwell provides an intuitive platform to organize project docs, collaborate with teams, and publish professional documentation sites. Follow these steps to get started immediately.
+
+<Callout kind="tip">
+Treatwell uses brand color `#3B82F6` for custom themes. Apply it in your workspace settings for consistent branding.
+</Callout>
+
+## Step-by-Step Setup
+
+Use these sequential steps to create your account, workspace, and first page.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit [treatwell.com](https://treatwell.com) and click **Sign Up**.
+
+    Fill in your details:
+
+    | Field       | Example Value              |
+    |-------------|----------------------------|
+    | Email       | you@company.com            |
+    | Password    | SecurePassword123!         |
+    | Team Name   | Acme Docs Team             |
+
+    Verify your email to activate the account.
+  </Step>
+
+  <Step title="Set Up Workspace" icon="folder-plus">
+    From the dashboard, select **New Workspace**.
+
+    Configure basics:
+    - Name: `My Project Docs`
+    - Subdomain: `myproject.treatwell.com`
+    - Brand Color: `#3B82F6`
+
+    Invite team members via email.
+  </Step>
+
+  <Step title="Add First Page" icon="file-plus">
+    In your workspace, click **New Page** and select **MDX Documentation**.
+
+    Add frontmatter and content:
+
+````mdx
+```mdx
+---
+title: Welcome
+description: Your first doc page.
+---
+## Hello World
+
+Start writing here.
+```
+````
+
+    Preview and publish.
+  </Step>
+
+  <Step title="Explore Navigation" icon="compass">
+    Use the sidebar for pages, search, and settings. Pin frequent pages for quick access.
+  </Step>
+</Steps>
+
+## Platform-Specific Navigation
+
+Access core features across devices.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    - Sidebar: Pages and search
+    - Top bar: Workspace switcher
+    - Keyboard shortcuts: <kbd>Ctrl</kbd>+<kbd>P</kbd> for search
+  </Tab>
+
+  <Tab title="Mobile" icon="smartphone">
+    - Bottom navigation: Home, Pages, Settings
+    - Swipe gestures for page history
+    - Offline mode for drafts
+  </Tab>
+</Tabs>
+
+## Configuration Examples
+
+Customize your workspace with code snippets.
+
+<CodeGroup tabs="Custom Domain,GitHub Sync">
+  ```bash
+  # Add custom domain via CLI
+  treatwell domain add example.com --workspace myproject
+  treatwell ssl enable example.com
+  ```
+  ```bash
+  # Sync with GitHub repo
+  treatwell github connect owner/repo/main
+  git push origin main  # Triggers auto-deploy
+  ```
+</CodeGroup>
+
+## Next Steps
+
+Explore advanced features.
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/docs/themes">
+    Apply `#3B82F6` and custom fonts.
+  </Card>
+
+  <Card title="Collaborate" icon="users" href="/docs/collaboration">
+    Real-time editing and approvals.
+  </Card>
+
+  <Card title="API Integration" icon="zap" href="/docs/api">
+    Automate with `YOUR_API_KEY`.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Email not received?** Check spam folder.
+  - **Page not publishing?** Verify MDX syntax—no raw `{` or `<` characters.
+  - **Need help?** Contact support@treatwell.com.
+</Expandable>

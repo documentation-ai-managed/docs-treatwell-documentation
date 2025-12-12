@@ -1,0 +1,125 @@
+---
+title: Core Concepts of Treatwell
+description: Explore the fundamental elements of Treatwell to understand how to structure and maintain your documentation effectively.
+---
+
+## Overview
+
+Treatwell provides a flexible platform for managing your documentation. You organize content into workspaces and projects, build page hierarchies, collaborate with teams through permissions, and track changes with versioning. Master these core concepts to streamline your workflow.
+
+<Columns cols={2}>
+  <Card title="Workspaces & Projects" icon="layers" href="#workspaces-projects">
+    Group related documentation into isolated environments.
+  </Card>
+  <Card title="Pages & Hierarchies" icon="layout" href="#pages-hierarchies">
+    Structure content with nested pages and navigation.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Control access and contributions across your team.
+  </Card>
+  <Card title="Versioning" icon="git-branch" href="#versioning">
+    Maintain history and publish stable versions.
+  </Card>
+</Columns>
+
+## Workspaces and Projects
+
+Workspaces act as top-level containers for your documentation. Create separate workspaces for different products or teams, such as "API Docs" or "User Guides". Within each workspace, define projects to segment content further, like "v2.0 Reference" or "Onboarding Tutorials".
+
+<Callout kind="tip">
+  Start with one workspace per major initiative to keep permissions simple.
+</Callout>
+
+<Steps>
+  <Step title="Create Workspace" icon="plus">
+    Navigate to the dashboard and select "New Workspace". Enter a name like "Treatwell API Docs" and set your brand color to `#3B82F6`.
+  </Step>
+  <Step title="Add Project" icon="folder-plus">
+    Inside the workspace, click "New Project". Name it "Core API" and add an initial page.
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Set project visibility to "Private" for internal reviews.
+  </Step>
+</Steps>
+
+## Pages and Hierarchies
+
+Pages form the building blocks of your documentation. Nest them to create intuitive hierarchies, such as `/api/endpoints/users` under `/api/endpoints`. Use frontmatter for metadata and MDX components for rich content.
+
+```yaml
+---
+title: User Endpoints
+description: Manage users via REST API.
+sidebar_position: 2
+---
+```
+
+<Expandable title="Advanced Hierarchy Tips" default-open="false">
+
+Maintain a flat structure for quick navigation: limit nesting to three levels. Use `sidebar_position` in frontmatter to order pages.
+
+</Expandable>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Project]
+    B --> C[Home]
+    C --> D[API Reference]
+    D --> E[Users]
+    D --> F[Orders]
+```
+
+## Collaboration and Permissions
+
+Invite team members to workspaces and assign roles: Admin (full control), Editor (content changes), Viewer (read-only). Permissions inherit down to projects and pages.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full access: edit pages, manage users, publish versions.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Modify content and hierarchies, but cannot delete workspaces.
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read documentation; suggest changes via comments.
+  </Tab>
+</Tabs>
+
+| Role    | Edit Pages | Manage Users | Publish |
+|---------|------------|--------------|---------|
+| Admin   | Yes       | Yes         | Yes    |
+| Editor  | Yes       | No          | No     |
+| Viewer  | No        | No          | No     |
+
+## Versioning Basics
+
+Treatwell tracks every change with Git-like versioning. Create branches for features, merge via pull requests, and publish tagged releases.
+
+<CodeGroup tabs="CLI,Web UI">
+  ```bash
+  # Create branch
+  treatwell branch create feature/dark-mode
+
+  # Commit changes
+  treatwell commit -m "Add dark mode toggle"
+
+  # Publish release
+  treatwell release v1.2.0
+  ```
+  ```typescript
+  // Web UI equivalent
+  const branch = await treatwell.branches.create('feature/dark-mode');
+  await treatwell.commits.create('Add dark mode toggle');
+  await treatwell.releases.publish('v1.2.0');
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Always review changes before merging to maintain documentation quality.
+</Callout>
+
+<Update label="2024-10-01" description="v2.1.0" tags={["feature", "improvement"]}>
+## Enhancements
+- Added workspace-level permissions
+- Improved page hierarchy editor
+</Update>
